@@ -1,29 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
-    <title>Website Pertama Saya</title>
+    <link rel="stylesheet" href="../css/style.css?v=<?php echo filemtime(__DIR__ . '/../css/style.css'); ?>">
+    <title>Masuk · Inventory Workspace</title>
 </head>
 
-<body>.
+<body>
 
     <!-- Container Login -->
     <div class="login">
         <div class="row g-0">
             <div class="col-sm-6">
                 <div class="gambar">
-                    <img src="../assets/images/user.jpg" alt="Gambar Kuda">
+                    <img src="../assets/images/user.jpg" alt="" aria-hidden="true">
+                    <div class="login-visual-copy">
+                        <span class="eyebrow">Inventory workspace</span>
+                        <h2>Semua stok, satu ruang.</h2>
+                        <p>Pantau pergerakan barang dan kelola operasional dengan lebih teratur.</p>
+                    </div>
                 </div>
             </div>
             <div class="col-sm-6">
 
                 <div class="form-login">
 
-                    <h1>Authorize</h1>
+                    <h1>Selamat datang</h1>
 
                     <form action="../user_validation.php" method="post" id="loginForm">
 
@@ -48,7 +53,7 @@
                         <input
                             type="text"
                             id="uname"
-                            placeholder="Enter Username"
+                            placeholder="Masukkan username"
                             name="user"
                             required
                             class="form-control"
@@ -61,7 +66,7 @@
                         <input
                             type="password"
                             id="psw"
-                            placeholder="Enter Password"
+                            placeholder="Masukkan password"
                             name="psw"
                             required
                             class="form-control"
