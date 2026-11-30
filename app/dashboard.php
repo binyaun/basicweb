@@ -76,19 +76,26 @@
           <li><a class="dropdown-item" href="dashboard.php?p=barang">Data Barang</a></li>
           <li><hr class="dropdown-divider"></li>
           <li><a class="dropdown-item" href="dashboard.php?p=user_verification">Verifikasi User</a></li>
-          <li><a class="dropdown-item" href="#">Supplier</a></li>
-          <li><a class="dropdown-item" href="#">Customer</a></li>
-          <li><a class="dropdown-item" href="#">User</a></li>
+          <li><a class="dropdown-item" href="dashboard.php?p=supplier">Supplier</a></li>
+          <li><a class="dropdown-item" href="dashboard.php?p=customer">Customer</a></li>
+          <li><a class="dropdown-item" href="dashboard.php?p=manuser">Manajemen User</a></li>
         </ul>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#">Transaksi</a>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Transaksi</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="dashboard.php?p=transaksi">Barang Masuk/Keluar</a></li>
+        </ul>
       </li>
       <li class="nav-item">
         <a class="nav-link disabled" href="#">View</a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link disabled" href="#">Laporan</a>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Laporan</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="dashboard.php?p=laporan&jenis=stok">Stok Barang</a></li>
+          <li><a class="dropdown-item" href="dashboard.php?p=laporan&jenis=transaksi">Mutasi Transaksi</a></li>
+        </ul>
       </li>
     </ul>
   </div>
@@ -129,7 +136,7 @@
         <p>Email : <?php echo $get['email']; ?></p>
       <hr>
       </div>
-      <a href="../public/index.php" class="btn btn-danger mt-3">Logout</a>
+      <a href="../logout.php" class="btn btn-danger mt-3">Logout</a>
     </aside>
 
     <!-- Main content -->

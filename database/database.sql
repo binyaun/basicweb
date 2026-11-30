@@ -50,12 +50,51 @@ CREATE TABLE IF NOT EXISTS `barang` (
     `nama_barang` VARCHAR(150) NOT NULL,
     `satuan_kecil` VARCHAR(30) NOT NULL,
     `keterangan` TEXT DEFAULT NULL,
+    `stok_tersedia` INT NOT NULL DEFAULT 0,
     `dibuat_pada` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `diperbarui_pada` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX `idx_barang_kategori_id` (`kategori_id`),
     CONSTRAINT `fk_barang_kategori`
         FOREIGN KEY (`kategori_id`) REFERENCES `kategori` (`id`)
         ON UPDATE CASCADE ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `supplier` (
+    `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `kode_supplier` VARCHAR(30) NOT NULL UNIQUE,
+    `nama_supplier` VARCHAR(150) NOT NULL,
+    `no_hp` VARCHAR(20) DEFAULT NULL,
+    `email` VARCHAR(100) DEFAULT NULL,
+    `alamat` TEXT DEFAULT NULL,
+    `dibuat_pada` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `customer` (
+    `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `kode_customer` VARCHAR(30) NOT NULL UNIQUE,
+    `nama_customer` VARCHAR(150) NOT NULL,
+    `no_hp` VARCHAR(20) DEFAULT NULL,
+    `email` VARCHAR(100) DEFAULT NULL,
+    `alamat` TEXT DEFAULT NULL,
+    `dibuat_pada` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `transaksi` (
+    `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `no_transaksi` VARCHAR(40) NOT NULL UNIQUE,
+    `jenis` ENUM('masuk','keluar') NOT NULL,
+    `tanggal` DATETIME NOT NULL,
+    `barang_id` INT UNSIGNED NOT NULL,
+    `jumlah` INT NOT NULL,
+    `supplier_id` INT UNSIGNED DEFAULT NULL,
+    `customer_id` INT UNSIGNED DEFAULT NULL,
+    `keterangan` TEXT DEFAULT NULL,
+    `user_id` INT DEFAULT NULL,
+    `dibuat_pada` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_transaksi_barang` FOREIGN KEY (`barang_id`) REFERENCES `barang` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT `fk_transaksi_supplier` FOREIGN KEY (`supplier_id`) REFERENCES `supplier` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT `fk_transaksi_customer` FOREIGN KEY (`customer_id`) REFERENCES `customer` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT `fk_transaksi_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Pindahkan pendaftaran tertunda dari skema lama ke tabel registrasi.
