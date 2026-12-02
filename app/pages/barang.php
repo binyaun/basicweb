@@ -21,7 +21,7 @@ $barang_edit = null;
 $edit_id = filter_input(INPUT_GET, 'edit', FILTER_VALIDATE_INT);
 
 if ($edit_id) {
-    $statement = $connect->prepare('SELECT id, kategori_id, kode_barang, nama_barang, satuan_kecil, keterangan FROM `barang` WHERE id = ?');
+    $statement = $connect->prepare('SELECT id, kategori_id, kode_barang, nama_barang, satuan_kecil, harga_beli, harga_jual, keterangan FROM `barang` WHERE id = ?');
     $statement->bind_param('i', $edit_id);
     $statement->execute();
     $barang_edit = $statement->get_result()->fetch_assoc();
@@ -30,7 +30,7 @@ if ($edit_id) {
 $kategori_result = $connect->query('SELECT id, kode_kategori, nama_kategori FROM `kategori` ORDER BY nama_kategori ASC');
 $kategori = $kategori_result->fetch_all(MYSQLI_ASSOC);
 $result = $connect->query(
-    'SELECT b.id, b.kode_barang, b.nama_barang, b.satuan_kecil, b.keterangan, k.kode_kategori, k.nama_kategori
+    'SELECT b.id, b.kode_barang, b.nama_barang, b.satuan_kecil, b.harga_beli, b.harga_jual, b.keterangan, k.kode_kategori, k.nama_kategori
      FROM `barang` b
      INNER JOIN `kategori` k ON k.id = b.kategori_id
      ORDER BY b.nama_barang ASC'
@@ -94,6 +94,22 @@ $result = $connect->query(
                 <input type="text" class="form-control" id="satuan_kecil" name="satuan_kecil" maxlength="30" placeholder="Contoh: pcs, botol, kg" required
                     value="<?php echo htmlspecialchars($barang_edit['satuan_kecil'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
             </div>
+            <div class="col-md-6">
+                <label for="harga_beli" class="form-label">Harga Beli</label>
+                <div class="input-group">
+                    <span class="input-group-text">Rp</span>
+                    <input type="number" class="form-control" id="harga_beli" name="harga_beli" min="0" max="9999999999999.99" step="0.01" required
+                        value="<?php echo htmlspecialchars($barang_edit['harga_beli'] ?? '0', ENT_QUOTES, 'UTF-8'); ?>">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="harga_jual" class="form-label">Harga Jual</label>
+                <div class="input-group">
+                    <span class="input-group-text">Rp</span>
+                    <input type="number" class="form-control" id="harga_jual" name="harga_jual" min="0" max="9999999999999.99" step="0.01" required
+                        value="<?php echo htmlspecialchars($barang_edit['harga_jual'] ?? '0', ENT_QUOTES, 'UTF-8'); ?>">
+                </div>
+            </div>
             <div class="col-12">
                 <label for="keterangan" class="form-label">Keterangan <span class="text-muted">(opsional)</span></label>
                 <textarea class="form-control" id="keterangan" name="keterangan" rows="3"><?php echo htmlspecialchars($barang_edit['keterangan'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
@@ -121,6 +137,8 @@ $result = $connect->query(
                     <th>Nama Barang</th>
                     <th>Kategori</th>
                     <th>Satuan Kecil</th>
+                    <th class="text-end">Harga Beli</th>
+                    <th class="text-end">Harga Jual</th>
                     <th>Keterangan</th>
                     <th class="text-center">Aksi</th>
                 </tr>
@@ -133,6 +151,8 @@ $result = $connect->query(
                             <td><?php echo htmlspecialchars($row['nama_barang'], ENT_QUOTES, 'UTF-8'); ?></td>
                             <td><?php echo htmlspecialchars($row['kode_kategori'] . ' - ' . $row['nama_kategori'], ENT_QUOTES, 'UTF-8'); ?></td>
                             <td><?php echo htmlspecialchars($row['satuan_kecil'], ENT_QUOTES, 'UTF-8'); ?></td>
+                            <td class="text-end">Rp <?php echo number_format((float) $row['harga_beli'], 2, ',', '.'); ?></td>
+                            <td class="text-end">Rp <?php echo number_format((float) $row['harga_jual'], 2, ',', '.'); ?></td>
                             <td><?php echo nl2br(htmlspecialchars($row['keterangan'] ?? '', ENT_QUOTES, 'UTF-8')); ?></td>
                             <td class="text-center text-nowrap">
                                 <a href="dashboard.php?p=barang&amp;edit=<?php echo (int) $row['id']; ?>" class="btn btn-sm btn-outline-primary">Ubah</a>
@@ -147,7 +167,7 @@ $result = $connect->query(
                         </tr>
                     <?php endwhile; ?>
                 <?php else: ?>
-                    <tr><td colspan="6" class="text-center text-muted py-4">Belum ada data barang.</td></tr>
+                    <tr><td colspan="8" class="text-center text-muted py-4">Belum ada data barang.</td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

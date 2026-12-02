@@ -42,6 +42,8 @@ $profile_level = $level_names[(int) $get['level']] ?? 'Pengguna';
   <title><?php echo htmlspecialchars($header_title, ENT_QUOTES, 'UTF-8'); ?> · Inventory Workspace</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="../assets/images/ks.png">
+  <link rel="shortcut icon" type="image/png" href="../assets/images/ks.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=<?php echo filemtime(__DIR__ . '/../css/style.css'); ?>">
 </head>

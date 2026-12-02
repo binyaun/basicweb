@@ -132,10 +132,23 @@ try {
     $satuan = is_string($_POST['satuan_kecil'] ?? null) ? trim($_POST['satuan_kecil']) : '';
     $keterangan = is_string($_POST['keterangan'] ?? null) ? trim($_POST['keterangan']) : '';
     $kategori_id = filter_input(INPUT_POST, 'kategori_id', FILTER_VALIDATE_INT);
+    $harga_beli = filter_input(INPUT_POST, 'harga_beli', FILTER_VALIDATE_FLOAT);
+    $harga_jual = filter_input(INPUT_POST, 'harga_jual', FILTER_VALIDATE_FLOAT);
 
     if ($kode === '' || $nama === '' || $satuan === '' || mb_strlen($kode, 'UTF-8') > 30 || mb_strlen($nama, 'UTF-8') > 150 || mb_strlen($satuan, 'UTF-8') > 30) {
         redirectToMasterData($jenis, 'warning', 'Kode, nama, dan satuan kecil wajib diisi sesuai batas karakter.');
     }
+
+    if ($harga_beli === false || $harga_beli === null || $harga_beli < 0 || $harga_jual === false || $harga_jual === null || $harga_jual < 0) {
+        redirectToMasterData($jenis, 'warning', 'Harga beli dan harga jual harus berupa angka yang tidak negatif.');
+    }
+
+    if ($harga_beli > 9999999999999.99 || $harga_jual > 9999999999999.99) {
+        redirectToMasterData($jenis, 'warning', 'Harga melebihi batas maksimal yang didukung.');
+    }
+
+    $harga_beli = number_format((float) $harga_beli, 2, '.', '');
+    $harga_jual = number_format((float) $harga_jual, 2, '.', '');
 
     if (!$kategori_id || $kategori_id < 1) {
         redirectToMasterData($jenis, 'warning', 'Pilih kategori barang yang valid.');
@@ -149,14 +162,14 @@ try {
     }
 
     if ($id && $id > 0) {
-        $statement = $connect->prepare('UPDATE `barang` SET kategori_id = ?, kode_barang = ?, nama_barang = ?, satuan_kecil = ?, keterangan = ? WHERE id = ?');
-        $statement->bind_param('issssi', $kategori_id, $kode, $nama, $satuan, $keterangan, $id);
+        $statement = $connect->prepare('UPDATE `barang` SET kategori_id = ?, kode_barang = ?, nama_barang = ?, satuan_kecil = ?, harga_beli = ?, harga_jual = ?, keterangan = ? WHERE id = ?');
+        $statement->bind_param('issssssi', $kategori_id, $kode, $nama, $satuan, $harga_beli, $harga_jual, $keterangan, $id);
         $statement->execute();
         redirectToMasterData($jenis, 'success', 'Data barang berhasil diperbarui.');
     }
 
-    $statement = $connect->prepare('INSERT INTO `barang` (kategori_id, kode_barang, nama_barang, satuan_kecil, keterangan) VALUES (?, ?, ?, ?, ?)');
-    $statement->bind_param('issss', $kategori_id, $kode, $nama, $satuan, $keterangan);
+    $statement = $connect->prepare('INSERT INTO `barang` (kategori_id, kode_barang, nama_barang, satuan_kecil, harga_beli, harga_jual, keterangan) VALUES (?, ?, ?, ?, ?, ?, ?)');
+    $statement->bind_param('issssss', $kategori_id, $kode, $nama, $satuan, $harga_beli, $harga_jual, $keterangan);
     $statement->execute();
     redirectToMasterData($jenis, 'success', 'Data barang berhasil ditambahkan.');
 } catch (mysqli_sql_exception $exception) {
